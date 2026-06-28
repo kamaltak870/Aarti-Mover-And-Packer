@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-paper-border dark:border-ink-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased dark:bg-ink dark:text-paper;
+    font-feature-settings: "ss01" 1, "ss02" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-amber-400 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-amber-500 ring-offset-2 ring-offset-paper dark:ring-offset-ink;
+  }
+}
+
+@layer components {
+  /* Constrained content wrapper used across every section */
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  /* The eyebrow "manifest tag" — small mono label that reads like a
+     cargo-manifest field stamp, used above section headings. */
+  .manifest-tag {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/15 bg-ink/[0.03] px-3 py-1
+      font-mono text-[11px] uppercase tracking-[0.18em] text-ink/70
+      dark:border-paper/15 dark:bg-paper/[0.04] dark:text-paper/70;
+  }
+
+  /* Dashed "tear-off ticket" divider — the recurring waybill motif */
+  .waybill-divider {
+    @apply relative border-t border-dashed border-ink/15 dark:border-paper/15;
+  }
+
+  /* Primary call-to-action button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5
+      font-body text-sm font-semibold text-paper shadow-premium-sm transition-all duration-300 ease-premium
+      hover:-translate-y-0.5 hover:shadow-premium
+      dark:bg-amber-500 dark:text-ink dark:hover:bg-amber-400;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5
+      font-body text-sm font-semibold text-ink shadow-amber-glow transition-all duration-300 ease-premium
+      hover:-translate-y-0.5 hover:bg-amber-400;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink/15 bg-transparent px-6 py-3.5
+      font-body text-sm font-semibold text-ink transition-all duration-300 ease-premium
+      hover:-translate-y-0.5 hover:border-ink/30 hover:bg-ink/[0.03]
+      dark:border-paper/20 dark:text-paper dark:hover:border-paper/35 dark:hover:bg-paper/[0.05];
+  }
+
+  /* Card used for services, fleet, testimonials etc. */
+  .panel {
+    @apply rounded-2xl border border-ink/10 bg-white/60 shadow-premium-sm backdrop-blur-sm
+      dark:border-paper/10 dark:bg-ink-soft/60;
+  }
+
+  /* Subtle blueprint/route grid background for hero & CTA sections */
+  .bg-route-grid {
+    background-image: theme("backgroundImage.grid-light");
+    background-size: theme("backgroundSize.grid");
+  }
+  .dark .bg-route-grid {
+    background-image: theme("backgroundImage.grid-dark");
+  }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
