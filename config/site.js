@@ -136,7 +136,7 @@ export const siteConfig = {
   company: {
     name: "Aarti Movers & Packers",
     legalName: "Aarti Movers & Packers",
-    shortName: "Aarti Movers",
+    shortName: "Aarti Movers and Packers",
     tagline: "Safe. Fast. Reliable Relocation.",
     description:
       "Aarti Movers & Packers provides professional packing, moving, loading, unloading, household shifting, office relocation, vehicle transportation, and storage services across Punjab, Chandigarh, Haryana, and Himachal Pradesh.",

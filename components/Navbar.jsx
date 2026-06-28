@@ -37,8 +37,7 @@ export default function Navbar() {
         scrolled
           ? "border-ink/10 bg-paper/90 shadow-premium-sm backdrop-blur-md dark:border-paper/10 dark:bg-ink/90"
           : "border-transparent bg-paper/60 backdrop-blur-sm dark:bg-ink/60"
-      }`}
-    >
+      }`}>
       <Container className="flex h-[72px] items-center justify-between">
         <a href="/#home" className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-paper dark:bg-amber-500 dark:text-ink">
@@ -60,8 +59,7 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               className="font-body text-[14px] font-medium text-ink/70 transition-colors duration-200
-                hover:text-ink dark:text-paper/70 dark:hover:text-paper"
-            >
+                hover:text-ink dark:text-paper/70 dark:hover:text-paper">
               {item.label}
             </a>
           ))}
@@ -71,15 +69,17 @@ export default function Navbar() {
           <a
             href={`tel:${company.phone.replace(/\s+/g, "")}`}
             className="hidden items-center gap-2 font-mono text-[13px] text-ink/70 hover:text-ink
-              dark:text-paper/70 dark:hover:text-paper lg:flex"
-          >
+              dark:text-paper/70 dark:hover:text-paper lg:flex">
             <Phone className="h-[15px] w-[15px]" />
             {company.phoneDisplay}
           </a>
 
           <ThemeToggle />
 
-          <CTAButton href={nav.cta.href} size="sm" className="hidden md:inline-flex">
+          <CTAButton
+            href={nav.cta.href}
+            size="sm"
+            className="hidden md:inline-flex">
             {nav.cta.label}
           </CTAButton>
 
@@ -88,8 +88,7 @@ export default function Navbar() {
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10 bg-ink/[0.03]
-              text-ink dark:border-paper/10 dark:bg-paper/[0.04] dark:text-paper md:hidden"
-          >
+              text-ink dark:border-paper/10 dark:bg-paper/[0.04] dark:text-paper md:hidden">
             <Menu className="h-5 w-5" />
           </button>
         </div>
@@ -102,18 +101,15 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[60] bg-ink/40 backdrop-blur-sm dark:bg-black/60 md:hidden"
-            onClick={() => setOpen(false)}
-          >
+            className="fixed inset-0 z-[60] bg-white dark:bg-black md:hidden"
+            onClick={() => setOpen(false)}>
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.35, ease: easePremium }}
               onClick={(e) => e.stopPropagation()}
-              className="ml-auto flex h-full w-[82%] max-w-sm flex-col bg-paper px-6 py-6 shadow-premium
-                dark:bg-ink-soft"
-            >
+              className="ml-auto flex w-full max-w-sm flex-col px-6 py-6 h-screen bg-white dark:bg-black">
               <div className="flex items-center justify-between">
                 <span className="manifest-tag">Menu</span>
                 <button
@@ -121,21 +117,20 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
                   className="flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10
-                    text-ink dark:border-paper/10 dark:text-paper"
-                >
+                    text-ink dark:border-paper/10 dark:text-paper">
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <nav className="mt-10 flex flex-1 flex-col gap-1">
+              <nav
+                className="mt-10 flex flex-1 flex-col gap-1">
                 {nav.primary.map((item, i) => (
                   <a
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className="waybill-divider flex items-center justify-between py-4 font-display text-2xl
-                      text-ink first:border-t-0 dark:text-paper"
-                  >
+                      text-ink first:border-t-0 dark:text-paper">
                     <span>{item.label}</span>
                     <span className="font-mono text-xs text-ink/40 dark:text-paper/40">
                       {String(i + 1).padStart(2, "0")}
@@ -145,7 +140,10 @@ export default function Navbar() {
               </nav>
 
               <div className="waybill-divider space-y-4 pt-6">
-                <CTAButton href={nav.cta.href} onClick={() => setOpen(false)} className="w-full justify-center">
+                <CTAButton
+                  href={nav.cta.href}
+                  onClick={() => setOpen(false)}
+                  className="w-full justify-center">
                   {nav.cta.label}
                 </CTAButton>
                 <p className="text-center font-mono text-xs text-ink/50 dark:text-paper/50">
