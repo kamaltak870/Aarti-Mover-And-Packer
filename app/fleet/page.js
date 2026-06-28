@@ -15,12 +15,12 @@ function Icon({ name, className }) {
   return <Cmp className={className} />;
 }
 
-export const metadata = generatePageMetadata({
-  title: "Our Fleet",
-  description:
-    "Mini trucks, moving vans, large multi-axle trucks and fully enclosed container trucks — matched to your load, not the other way around.",
-  path: "/fleet",
-});
+// export const metadata = generatePageMetadata({
+//   title: "Our Fleet",
+//   description:
+//     "Mini trucks, moving vans, large multi-axle trucks and fully enclosed container trucks — matched to your load, not the other way around.",
+//   path: "/fleet",
+// });
 
 export default function FleetPage() {
   const { fleet } = siteConfig;

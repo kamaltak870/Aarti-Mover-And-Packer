@@ -7,11 +7,11 @@ import { buildBreadcrumbSchema } from "@/lib/schemas";
 import Container from "@/components/Container";
 import QuoteForm from "@/components/QuoteForm";
 
-export const metadata = generatePageMetadata({
+export const metadata = {
   title:       "Get a Free Quote",
   description: "Request a free, no-obligation moving quote from Hauloom Relocations. A coordinator will call back within 2 hours with a binding written estimate.",
   path:        "/get-quote",
-});
+};
 
 const trustPoints = [
   {
@@ -56,11 +56,11 @@ export default function GetQuotePage() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <script
+      {/* <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(quoteActionJsonLd) }}
-      />
+      /> */}
 
       {/* ------------------------------------------------------------ */}
       {/* Breadcrumb                                                    */}

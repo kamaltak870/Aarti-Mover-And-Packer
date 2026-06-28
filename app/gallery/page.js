@@ -10,11 +10,11 @@ import CTAButton  from "@/components/CTAButton";
 
 const CATEGORIES = ["Trucks & Fleet", "Warehousing", "Relocation"];
 
-export const metadata = generatePageMetadata({
-  title:       "Gallery",
-  description: "Trucks, warehousing and relocation photography from Hauloom Relocations — real moves, real fleet, real facilities.",
-  path:        "/gallery",
-});
+// export const metadata = generatePageMetadata({
+//   title:       "Gallery",
+//   description: "Trucks, warehousing and relocation photography from Hauloom Relocations — real moves, real fleet, real facilities.",
+//   path:        "/gallery",
+// });
 
 export default function GalleryPage() {
   const { gallery } = siteConfig;
